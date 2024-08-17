@@ -294,3 +294,78 @@ Set the NPC to be visible (`value` = 1) or not (`value` = 0).
 Syntax: `PUTHEROHERE`
 
 Warp player to be at the same position and rotation as this object.
+
+## 0x78 - Clear Objective
+Syntax: `CLEAROBJECTIVE <hash>`
+
+Set the objective `hash` to be uncompleted.
+
+## 0x79 - Give Gems To Hero
+Syntax: `GIVEGEMSTOHERO <value>`
+
+Add `value` gems to the player's gem count.
+
+## 0x7A - Take Gems From Hero
+Syntax: `TAKEGEMSFROMHERO <value>`
+
+Subtract `value` gems from the player's gem count.
+
+## 0x7b - How Many Gems
+Syntax: `<var> = HOWMANYGEMS`
+
+Take the player's gem count and put it in `var`.
+
+## 0x7C - Give Dragon Egg To Hero
+Syntax: `GIVEEGGTOHERO <value>`
+
+Add `value` dragon eggs to the player's dragon egg count.
+
+## 0x7D - Take Dragon Eggs From Hero
+Syntax: `TAKEEGGFROMHERO <value>`
+
+Subtract `value` dragon eggs from the player's dragon egg count.
+
+## 0x7E - How Many Dragon Eggs
+Syntax: `<var> = HOWMANYEGGS`
+
+Take the player's dragon egg count and put it in `var`.
+
+## 0x7F - Give Light Gems To Hero
+Syntax: `GIVELIGHTGEMSTOHERO <value>`
+
+Add `value` light gems to the player's light gem count.
+
+## 0x80 - Take Light Gems From Hero
+Syntax: `TAKELIGHTGEMSFROMHERO <value>`
+
+Subtract `value` light gems from the player's light gem count.
+
+## 0x81 - How Many Light Gems
+Syntax: `<var> = HOWMANYLIGHTGEMS`
+
+Take the player's light gem count and put it in `var`.
+
+## 0x82 - Visually Give Dragon Egg
+Syntax: `VISUALLYGIVEDRAGONEGG <hash>`
+
+Make a dragon egg (of type `hash`) appear overhead of the player and make it fall into them.
+
+## 0x83 - Visually Give Light Gem
+Syntax: `VISUALLYGIVELIGHTGEM`
+
+Make a light gem appear overhead of the player and make it fall into them.
+
+## 0x84 - Zoopoo (Miscellaneous Commands)
+Syntax: `ZOOPOO <value/hash>`
+
+This command is used for a great variety of actions depending on the `value/hash` that is inputted.<br>
+The name "Zoopoo" is possibly a joke name, meaning everything under this command is stuff that no developer bothered cleaning up and putting in a dedicated command - similar to how a zookeeper might not be bothered cleaning up the poo around the zoo. Cheeky.<br>
+This is similar, though much simpler than, the [Script Macro Instructions](https://sphinxandthecursedmummy.fandom.com/wiki/Sphinx_Scripting_Language#Script_Macro_Instructions) found in Sphinx and the Cursed Mummy.
+
+Here are the values that can be passed, and what they do:<br>
+
+* Values 0 and 1 are exclusively for triggers of type Monitor. If 1 is passed, the trigger will call the `OnDeath` procedure before suspending, and not if 0 is passed.
+* The value 10 will make a progress counter appear with a Fire Imp icon, with the initial progress set to 5 out of 50. This isn't used anywhere in the game as far as I'm aware.
+* Values 11 and 12 are exclusively for triggers of type NPC. If 11 is passed, the NPC will use an alternate animation for certain actions, and not if 12 is passed. I think this is only used for the Ice Princess to make her appear happy after you've finished her quest.
+* The value 100 will lock the player's controls, 101 will unlock them. This is a bit unnecessary since there are already commands for this.
+* The value for the hashcode `HT_ScriptEvents_SetLight` will make all the linked `MorphEnvControl` triggers activate their scripts (["script" here meaning an event-based timeline](https://sphinxandthecursedmummy.fandom.com/wiki/Glossary#Script)), which puts them into their "light" states. This seems to be used for starting the cutscenes where boss barriers get removed and the environment lightens up.
