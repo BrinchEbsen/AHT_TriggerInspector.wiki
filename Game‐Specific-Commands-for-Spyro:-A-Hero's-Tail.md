@@ -39,7 +39,7 @@ Get the distance to the player and store it in `var`.
 ## 0x45 - Turn And Face Player
 Syntax: `TURNANDFACEPLAYER`
 
-Turn toward the player. The execution of the script is paused until the NPC is done turning.
+Make the NPC turn toward the player. The execution of the script is paused until the NPC is done turning.
 
 ## 0x46 - Is Facing Player
 Syntax: `<var> = ISFACINGPLAYER`
@@ -101,3 +101,196 @@ Get the distance to path node `value` and put it in `var`.
 Syntax: `<var> = GETNUMBEROFPATHNODES`
 
 Get the amount of nodes in the NPC's path and put it in `var`.
+
+## 0x52 - Turn To Path Node
+Syntax: `TURNTOPATHNODE <var>`
+
+Make the NPC turn toward the path node in variable `var`. The execution of the script is paused until the NPC is done turning.
+
+## 0x53 - Turn To Path Node
+Syntax: `TURNTOPATHNODE <value>`
+
+Make the NPC turn toward the path node `value`. The execution of the script is paused until the NPC is done turning.
+
+## 0x55 - Talk Indicator
+Syntax: `TALKINDICATOR <value>`
+
+Set the talking indicator (floating button icon) to be visible (`value` = 1) or invisible (`value` = 0).
+
+## 0x56 - Cut-Sequence
+Syntax: `CUTSEQUENCE <var/hash>`
+
+Play the cutscene with hashcode `hash` or the hashcode in `var`. The execution of the script is paused until the cutscene is done playing.
+
+## 0x57 - Store Camera (No Functionality)
+Syntax: `CAMERASTORE`
+
+There is no code tied to this command in the interpreter.
+
+## 0x58 - Restore Camera
+Syntax: `CAMERARESTORE`
+
+Put the camera in its default mode of following behind the player.
+
+## 0x59 - Camera Mode Script Path
+Syntax: `CAMERAMODESCRIPTPATH <hash>`
+
+Fix the camera to the path with hashcode `hash`.
+
+## 0x5A - Lock Controls
+Syntax: `LOCKCONTROLS <value>`
+
+Set whether the player's controls should be locked (`value` = 1) or unlocked (`value` = 0).
+
+## 0x5B - Activate Task
+Syntax: `ACTIVATETASK <hash>`
+
+Set the task `hash` to be visible in the task list.
+
+## 0x5C - Achieve Task
+Syntax: `ACHIEVETASK <hash>`
+
+Set the task `hash` to be completed in the task list.
+
+## 0x5E - Is Restart Point Set
+Syntax: `<var> = ISRESTARTPOINTSET <hash>`
+
+Get whether the restart point `hash` is set to be where the player will respawn at.
+
+## 0x5F - Is Restart Point Visited
+Syntax: `<var> = ISRESTARTPOINTVISITED <hash>`
+
+Get whether the restart point `hash` has been set before.
+
+## 0x60 - Set Restart Point
+Syntax: `SETRESTARTPOINT <hash>`
+
+Set the restart point `hash` to be where the player will respawn at.
+
+## 0x61 - Wait Until Animation Can Change
+Syntax: `WAITFORCANCHANGEANIM`
+
+Pause execution of the script until the NPC can change its animation.
+
+## 0x62 - React
+Syntax: `REACT <value>`
+
+Set whether the NPC should react to the player (`value` = 1) or not (`value` = 0).<br>
+When set to 1, if the player is over 7 meters away, the NPC will do a "react" animation. If within those 7 meters, they will simply be in their "alert" animation.
+
+## 0x63 - Send Message
+Syntax: `SENDMESSAGE <ref> <value>`
+
+Send the message `value` to linked trigger `ref`.
+
+## 0x64 - Send Message To All
+Syntax: `SENDTOALL <value>`
+
+Send the message `value` to all linked triggers.
+
+## 0x65 - Head Tracking
+Syntax: `HEADTRACKING <value>`
+
+Set whether the NPC should turn its head to look at the player (`value` = 1) or not (`value` = 0).
+
+## 0x66 - Talking Camera
+Syntax: `TALKCAMERA <value>`
+
+Set up the camera to frame the player and NPC talking. `value` is the distance from the camera to the characters.
+
+## 0x67 - Hero-To-Talk Distance
+Syntax: `HEROTOTALKDIST <value>`
+
+Distance in front of the NPC that the player will walk to when walking to them.
+
+## 0x68 - Stop
+Syntax: `STOP`
+
+Suspends all code for this object, essentially making it cease to exist.
+
+<sub><i>Note: The function that is called from the interpreter when this command is run is called "BASICcmd_Suicide". I didn't like this name, so "STOP" was chosen for the syntax instead.</i></sub>
+
+## 0x69 - Start Sound
+Syntax: `STARTSOUND <hash>`
+
+Start playing an SFX with the hashcode `hash`.
+
+## 0x6A - Play Script
+Syntax: `PLAYSCRIPT`
+
+Play the script defined within the Monitor object.
+
+## 0x6B - Pause Script
+Syntax: `PAUSESCRIPT`
+
+Pause the script defined within the Monitor object.
+
+## 0x6C - Resume Script
+Syntax: `RESUMESCRIPT`
+
+Resume the script defined within the Monitor object.
+
+## 0x6D - Kill Script
+Syntax: `KILLSCRIPT`
+
+Stop playing the script defined within the Monitor object.
+
+## 0x6E - Set File Hash
+Syntax: `SETFILEHASH <hash>`
+
+Set the file hashcode referenced by this gamescript.
+
+## 0x6F - Yes/No Box
+Syntax: `YESNOBOX <var/hash>`
+
+Open a Yes/No dialogue box, with the prompt text from the hashcode `hash` or the hashcode in the variable `var`.<br>
+The execution of the script is paused until the dialogue box is closed. Afterwards, the result of the prompt will be put in the `YESNO` variable - 0 if "No" was chosen and 1 if "Yes" was chosen.
+
+## 0x70 - Hero To Linked Point
+Syntax: `HEROTOLINKEDPOINT <ref>`
+
+Make the player automatically walk toward the linked trigger `ref`.
+
+## 0x71 - Set Blend Depth
+Syntax: `SETBLENDDEPTH <value>`
+
+Set the animation blending depth to `value`.
+
+## 0x72 - Hero To Path
+Syntax: `HEROTOPATH <hash>`
+
+Make the player walk along the path with the hashcode `hash`.
+
+## 0x73 - Enable Entity
+Syntax: `ENABLEENTITY <hash>`
+
+Make the entity `hash` visible.
+
+## 0x74 - Disable Entity
+Syntax: `DISABLEENTITY <hash>`
+
+Make the entity `hash` invisible.
+
+## 0x75 - Change Hero
+Syntax: `CHANGEHERO <value>`
+
+Turn the player into the character with ID `value`.<br>
+The possible characters are:
+1. Spyro
+2. Hunter
+3. Sparx
+4. Blink
+5. Sgt. Byrd
+6. Ball Gadget
+7. Ember
+8. Flame
+
+## 0x76 - Visibility
+Syntax: `VISIBILITY <value>`
+
+Set the NPC to be visible (`value` = 1) or not (`value` = 0).
+
+## 0x77 - Put Hero Here
+Syntax: `PUTHEROHERE`
+
+Warp player to be at the same position and rotation as this object.
