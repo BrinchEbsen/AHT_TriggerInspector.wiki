@@ -50,3 +50,54 @@ Put 1 into `var` if the player is within 45 degrees of the NPC's line of sight, 
 Syntax: `<var> = ISFACINGPLAYERSTRICT`
 
 Put 1 into `var` if the player is within 22.5 degrees of the NPC's line of sight, 0 if not.
+
+## 0x48 - Stop Moving
+Syntax: `STOPMOVING`
+
+If the NPC is moving, make them stop.
+
+## 0x49 - Print Message
+Syntax: `PRINTMESSAGE <hash>`
+
+Print a message to the screen with the text string `hash`.
+
+## 0x4A - Kill Message
+Syntax: `KILLMESSAGE <hash>`
+
+If a message with the text string `hash` is being shown on the screen, remove it.
+
+## 0x4B - Talk To Player
+Syntax: `TALKTOPLAYER <value>`
+
+Set whether the NPC should be talking to the player to `value` (1 = yes, 0 = no).<br>
+When set to 1, the controls will be locked, and the player will get into position to look at the NPC.
+
+## 0x4C - Force Talk
+Syntax: `FORCETALK`
+
+Will force the player to talk to the NPC when within "context" range. Used to make an NPC automatically talk to the player without them having to press the interact button.
+
+## 0x4D - Walk To Point
+Syntax: `WALKTOPOINT <var>`
+
+Make the NPC walk toward the path node in variable `var`.
+
+## 0x4E - Walk To Point
+Syntax: `WALKTOPOINT <value>`
+
+Make the NPC walk toward the path node `value`.
+
+## 0x4F - Get Distance To Path Node
+Syntax: `<var1> = GETDISTANCETOPATHNODE <var2>`
+
+Get the distance to path node in variable `var2` and put it in `var1`.
+
+## 0x50 - Get Distance To Path Node
+Syntax: `<var> = GETDISTANCETOPATHNODE <value>`
+
+Get the distance to path node `value` and put it in `var`.
+
+## 0x51 - Get Number Of Path Nodes
+Syntax: `<var> = GETNUMBEROFPATHNODES`
+
+Get the amount of nodes in the NPC's path and put it in `var`.
