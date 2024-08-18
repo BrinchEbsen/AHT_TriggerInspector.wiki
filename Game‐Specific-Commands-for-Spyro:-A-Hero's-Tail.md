@@ -355,7 +355,7 @@ Syntax: `VISUALLYGIVELIGHTGEM`
 
 Make a light gem appear overhead of the player and make it fall into them.
 
-## 0x84 - Zoopoo (Miscellaneous Commands)
+## 0x84 - Zoopoo
 Syntax: `ZOOPOO <value/hash>`
 
 This command is used for a great variety of actions depending on the `value/hash` that is passed.<br>
