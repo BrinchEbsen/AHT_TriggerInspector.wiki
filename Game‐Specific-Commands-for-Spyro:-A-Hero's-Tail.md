@@ -14,12 +14,12 @@ NOTE: All distances are measured in "centimeters". The in-engine units are in me
 ## 0x3D - Get Objective
 Syntax: `<var> = GETOBJECTIVE <hash>`
 
-Get the state of the objective `hash` and store it in `var` (0 = not completed, 1 = completed).
+Get the state of the objective with hashcode `hash` and store it in `var` (0 = not completed, 1 = completed).
 
 ## 0x3E - Set Objective
 Syntax: `SETOBJECTIVE <hash>`
 
-Set the objective `hash` to be completed.
+Set the objective with hashcode `hash` to be completed.
 
 ## 0x40 - Set Animation
 Syntax: `SETANIM <hash>`
@@ -29,7 +29,7 @@ Set the NPC's animation mode to `hash`.
 ## 0x41 - Set Next Animation
 Syntax: `SETNEXTANIM <hash>`
 
-Queue the animation `hash` to be the next one played.
+Queue the animation with hashcode `hash` to be the next one played.
 
 ## 0x44 - Get Distance To Player
 Syntax: `<var> = GETDISTANCETOPLAYER`
@@ -39,7 +39,7 @@ Get the distance to the player and store it in `var`.
 ## 0x45 - Turn And Face Player
 Syntax: `TURNANDFACEPLAYER`
 
-Make the NPC turn toward the player. The execution of the script is paused until the NPC is done turning.
+Make the NPC turn toward the player. The execution of the gamescript is paused until the NPC is done turning.
 
 ## 0x46 - Is Facing Player
 Syntax: `<var> = ISFACINGPLAYER`
@@ -59,12 +59,12 @@ If the NPC is moving, make them stop.
 ## 0x49 - Print Message
 Syntax: `PRINTMESSAGE <hash>`
 
-Print a message to the screen with the text string `hash`.
+Print a message to the screen using the text string with hashcode `hash`.
 
 ## 0x4A - Kill Message
 Syntax: `KILLMESSAGE <hash>`
 
-If a message with the text string `hash` is being shown on the screen, remove it.
+If a message using the text string with hashcode `hash` is being shown on the screen, remove it.
 
 ## 0x4B - Talk To Player
 Syntax: `TALKTOPLAYER <value>`
@@ -80,7 +80,7 @@ Will force the player to talk to the NPC when within "context" range. Used to ma
 ## 0x4D - Walk To Point
 Syntax: `WALKTOPOINT <var>`
 
-Make the NPC walk toward the path node in variable `var`.
+Make the NPC walk toward the path node `var`.
 
 ## 0x4E - Walk To Point
 Syntax: `WALKTOPOINT <value>`
@@ -90,7 +90,7 @@ Make the NPC walk toward the path node `value`.
 ## 0x4F - Get Distance To Path Node
 Syntax: `<var1> = GETDISTANCETOPATHNODE <var2>`
 
-Get the distance to path node in variable `var2` and put it in `var1`.
+Get the distance to path node `var2` and put it in `var1`.
 
 ## 0x50 - Get Distance To Path Node
 Syntax: `<var> = GETDISTANCETOPATHNODE <value>`
@@ -105,12 +105,12 @@ Get the amount of nodes in the NPC's path and put it in `var`.
 ## 0x52 - Turn To Path Node
 Syntax: `TURNTOPATHNODE <var>`
 
-Make the NPC turn toward the path node in variable `var`. The execution of the script is paused until the NPC is done turning.
+Make the NPC turn toward the path node `var`. The execution of the gamescript is paused until the NPC is done turning.
 
 ## 0x53 - Turn To Path Node
 Syntax: `TURNTOPATHNODE <value>`
 
-Make the NPC turn toward the path node `value`. The execution of the script is paused until the NPC is done turning.
+Make the NPC turn toward the path node `value`. The execution of the gamescript is paused until the NPC is done turning.
 
 ## 0x55 - Talk Indicator
 Syntax: `TALKINDICATOR <value>`
@@ -120,7 +120,7 @@ Set the talking indicator (floating button icon) to be visible (`value` = 1) or 
 ## 0x56 - Cut-Sequence
 Syntax: `CUTSEQUENCE <var/hash>`
 
-Play the cutscene with hashcode `hash` or the hashcode in `var`. The execution of the script is paused until the cutscene is done playing.
+Play the cutscene with hashcode `hash` or the hashcode in `var`. The execution of the gamescript is paused until the cutscene is done playing.
 
 ## 0x57 - Store Camera (No Functionality)
 Syntax: `CAMERASTORE`
@@ -145,32 +145,32 @@ Set whether the player's controls should be locked (`value` = 1) or unlocked (`v
 ## 0x5B - Activate Task
 Syntax: `ACTIVATETASK <hash>`
 
-Set the task `hash` to be visible in the task list.
+Set the task with hashcode `hash` to be visible in the task list.
 
 ## 0x5C - Achieve Task
 Syntax: `ACHIEVETASK <hash>`
 
-Set the task `hash` to be completed in the task list.
+Set the task with hashcode `hash` to be completed in the task list.
 
 ## 0x5E - Is Restart Point Set
 Syntax: `<var> = ISRESTARTPOINTSET <hash>`
 
-Get whether the restart point `hash` is set to be where the player will respawn at.
+Get whether the restart point with hashcode `hash` is set to be where the player will respawn at.
 
 ## 0x5F - Is Restart Point Visited
 Syntax: `<var> = ISRESTARTPOINTVISITED <hash>`
 
-Get whether the restart point `hash` has been set before.
+Get whether the restart point with hashcode `hash` has been set before.
 
 ## 0x60 - Set Restart Point
 Syntax: `SETRESTARTPOINT <hash>`
 
-Set the restart point `hash` to be where the player will respawn at.
+Set the restart point with hashcode `hash` to be where the player will respawn at.
 
 ## 0x61 - Wait Until Animation Can Change
 Syntax: `WAITFORCANCHANGEANIM`
 
-Pause execution of the script until the NPC can change its animation.
+Pause execution of the gamescript until the NPC can change its animation.
 
 ## 0x62 - React
 Syntax: `REACT <value>`
@@ -244,7 +244,7 @@ Set the file hashcode referenced by this gamescript.
 Syntax: `YESNOBOX <var/hash>`
 
 Open a Yes/No dialogue box, with the prompt text from the hashcode `hash` or the hashcode in the variable `var`.<br>
-The execution of the script is paused until the dialogue box is closed. Afterwards, the result of the prompt will be put in the `YESNO` variable - 0 if "No" was chosen and 1 if "Yes" was chosen.
+The execution of the gamescript is paused until the dialogue box is closed. Afterwards, the result of the prompt will be put in the `YESNO` variable - 0 if "No" was chosen and 1 if "Yes" was chosen.
 
 ## 0x70 - Hero To Linked Point
 Syntax: `HEROTOLINKEDPOINT <ref>`
@@ -264,12 +264,12 @@ Make the player walk along the path with the hashcode `hash`.
 ## 0x73 - Enable Entity
 Syntax: `ENABLEENTITY <hash>`
 
-Make the entity `hash` visible.
+Make the entity with hashcode `hash` visible.
 
 ## 0x74 - Disable Entity
 Syntax: `DISABLEENTITY <hash>`
 
-Make the entity `hash` invisible.
+Make the entity with hashcode `hash` invisible.
 
 ## 0x75 - Change Hero
 Syntax: `CHANGEHERO <value>`
@@ -298,7 +298,7 @@ Warp player to be at the same position and rotation as this object.
 ## 0x78 - Clear Objective
 Syntax: `CLEAROBJECTIVE <hash>`
 
-Set the objective `hash` to be uncompleted.
+Set the objective with hashcode `hash` to be uncompleted.
 
 ## 0x79 - Give Gems To Hero
 Syntax: `GIVEGEMSTOHERO <value>`
@@ -369,3 +369,258 @@ Here are the values that can be passed, and what they do:<br>
 * Values 11 and 12 are exclusively for triggers of type NPC. If 11 is passed, the NPC will use an alternate animation for certain actions, and not if 12 is passed. I think this is only used for the Ice Princess to make her appear happy after you've finished her quest.
 * The value 100 will lock the player's controls, 101 will unlock them. This is a bit unnecessary since there are already commands for this.
 * The value for the hashcode `HT_ScriptEvents_SetLight` will make all the linked `MorphEnvControl` triggers activate their scripts (["script" here meaning an event-based timeline](https://sphinxandthecursedmummy.fandom.com/wiki/Glossary#Script)), which puts them into their "light" states. This seems to be used for starting the cutscenes where boss barriers get removed and the environment lightens up.
+
+## 0x85 - Set Panel Clock Time
+Syntax: `SETPANELCLOCKTIME <value>`
+
+Set the timer on the HUD to `value` seconds.
+
+## 0x86 - Panel Clock
+Syntax: `PANELCLOCK <value>`
+
+Set the timer on the HUD to appear and count down if `value` is 1, or to disappear and stop counting if 0.
+
+## 0x87 - Add Panel Clock Time
+Syntax: `ADDPANELCLOCKTIME <value>`
+
+Add `value` seconds to the timer on the HUD.
+
+## 0x88 - Subtract Panel Clock Time
+Syntax: `SUBPANELCLOCKTIME <value>`
+
+Subtract `value` seconds from the timer on the HUD.
+
+## 0x89 - Map Placement On
+Syntax: `MAPPLACEMENTON <hash>`
+
+Turn the map placement entity with hashcode `hash` on.
+
+## 0x8A - Map Placement Off
+Syntax: `MAPPLACEMENTOFF <hash>`
+
+Turn the map placement entity with hashcode `hash` off.
+
+## 0x8B - Load Hero
+Syntax: `LOADHERO <hash>`
+
+Start pre-loading all data related to the character with hashcode `hash`.
+
+## 0x8C - Unload Hero
+Syntax: `UNLOADHERO <hash>`
+
+Start unloading all data related to the character with hashcode `hash`.
+
+## 0x8D - Is Hero Loaded
+Syntax: `<var> = ISHEROLOADED <hash>`
+
+Check whether all data related to the character with hashcode `hash` is loaded, and put the result in `var` (0 = not loaded yet, 1 = loaded).
+
+## 0x8E - Load File
+Syntax: `LOADFILE <hash>`
+
+Start pre-loading the file with hashcode `hash`.
+
+## 0x8F - Unload File
+Syntax: `UNLOADFILE <hash>`
+
+Start unloading the file with hashcode `hash`.
+
+## 0x90 - Is File Loaded
+Syntax: `<var> = ISFILELOADED <hash>`
+
+Check whether the file with hashcode `hash` is loaded, and put the result in `var` (0 = not loaded yet, 1 = loaded).
+
+## 0x91 - Game Timeout (No Functionality)
+Syntax: `GAMETIMEOUT <value>`
+
+There is no code tied to this command in the interpreter.
+
+## 0x92 - Hero Visible
+Syntax: `HEROVISIBLE <value>`
+
+Set whether the player is visible (`value` = 1) or not (`value` = 0).
+
+## 0x93 - Sparx Visible
+Syntax: `SPARXVISIBLE <value>`
+
+Set whether Sparx is visible (`value` = 1) or not (`value` = 0).
+
+## 0x94 - Go To Map
+Syntax: `GOTOMAP <hash>`
+
+Unload current map and load into the map with hashcode `hash`.
+
+## 0x95 - Sparx Chat
+Syntax: `SPARXCHAT <hash>`
+
+Put Sparx in his "chat" mode on the path with hashcode `hash`.*
+
+<sub>* It is currently unknown exactly what this command does.</sub>
+
+## 0x96 - Move Sparx Along Path
+Syntax: `MOVESPARXALONGPATH <hash>`
+
+Make Sparx follow the path with hashcode `hash`.*
+
+<sub>* It is currently unknown exactly what this command does.</sub>
+
+## 0x97 - Let's Go Shopping
+Syntax: `LETSGOSHOPPING`
+
+Starts the sequence where the player's controls lock, the camera zooms in to first-person and the shop menu opens.
+
+## 0x98 - Map Fade Pause
+Syntax: `MAPFADEPAUSE <value>`
+
+Set whether all triggers are put into their waiting state (`value` = 1) or not (`value` = 0).*
+
+<sub>* It is currently unknown exactly what this command does.</sub>
+
+## 0x99 - Load Cut-Sequence Files
+Syntax: `LOADCUTSEQUENCEFILES <var/hash>`
+
+Start pre-loading all data related to the cutscene with hashcode `hash` or the hashcode stored in `var`.
+
+## 0x9A - Unload Cut-Sequence Files
+Syntax: `UNLOADCUTSEQUENCEFILES <var/hash>`
+
+Start unloading all data related to the cutscene with hashcode `hash` or the hashcode stored in `var`.
+
+## 0x9B - Are Cut-Sequence Files Loaded
+Syntax: `<var1> = ARECUTSEQUENCEFILESLOADED <var2/hash>`
+
+Check whether all data related to the cutscene (with hashcode `hash` or the hashcode stored in `var2`) is loaded, and put the result in `var1` (0 = not loaded yet, 1 = loaded).
+
+## 0x9C - Restart Map
+Syntax: `RESTARTMAP`
+
+Reload the current map.
+
+## 0x9D - Get Map State
+Syntax: `<var> = GETMAPSTATE`
+
+Get the state of the current map and put it in `var`.
+
+## 0x9E - Is Safe To Talk
+Syntax: `<var> = ISSAFETOTALK`
+
+The code run by the interpreter always returns 0 and puts it in `var`. This command seems not yet implemented.
+
+## 0x9F - Progress Counter
+Syntax: `PROGRESSCOUNTER <value>`
+
+Puts a progress counter onto the HUD of type `value`. If `value` is 0, the progress counter is disabled.
+
+## 0xA0 - Set Progress
+Syntax: `SETPROGRESS <value>`
+
+Set the amount of progress on the progress counter to `value`.
+
+## 0xA1 - Set Max Progress
+Syntax: `SETMAXPROGRESS <value>`
+
+Set the upper limit on the progress counter to `value`.
+
+## 0xA2 - Increment Progress
+Syntax: `INCPROGRESS`
+
+Increase the progress on the progress counter by 1.
+
+## 0xA3 - Decrement Progress
+Syntax: `DECPROGRESS`
+
+Decrease the progress on the progress counter by 1.
+
+## 0xA4 - Get Progress
+Syntax: `<var> = GETPROGRESS`
+
+Get the amount of progress on the progress counter.
+
+## 0xA5 - Give Lock-Picks To Hero
+Syntax: `GIVELOCKPICKSTOHERO <value>`
+
+Add `value` lock-picks to the player's inventory.
+
+## 0xA6 - Take Lock-Picks From Hero
+Syntax: `TAKELOCKPICKSFROMHERO <value>`
+
+Take `value` lock-picks from the player's inventory.
+
+## 0xA7 - How Many Lock Picks
+Syntax: `<var> = HOWMANYLOCKPICKS`
+
+Take the player's amount of lock-picks and put it in `var`.
+
+## 0xA8 - Is There A New Shop Item
+Syntax: `<var> = ISTHEREANEWSHOPITEM`
+
+Check if there's a new item available in the shop and put it in `var` (0 = no, 1 = yes).
+
+## 0xA9 - Cut-Sequence (With Triggers)
+Syntax: `CUTSEQUENCEWITHTRIGGERS <hash>`
+
+Play the cutscene with hashcode `hash`. The execution of the gamescript is paused until the cutscene is done playing. Triggers will not be disabled while the cutscene plays out.
+
+## 0xAA - Reset Timer
+Syntax: `RESETTIMER`
+
+Reset the gamescript instance's amount of elapsed time back to 0.
+
+## 0xAB - Get Elapsed Time
+Syntax: `<var> = GETELAPSEDTIME`
+
+Get the amount of elapsed time since the gamescript instance started or the `RESETTIMER` command was executed and put the result into `var`.
+
+## 0xAC - Hero Character
+Syntax: `<var> = HEROCHARACTER`
+
+Get the current player character's hashcode and put the result into `var`.
+
+## 0xAD - Load Map
+Syntax: `LOADMAP = <hash>`
+
+Start pre-loading all data related to the map with hashcode `hash` or the hashcode stored in `var`.
+
+## 0xAE - Close Map
+Syntax: `CLOSEMAP = <hash>`
+
+Start unloading all data related to the map with hashcode `hash` or the hashcode stored in `var`.
+
+## 0xAF - Is Map Loaded
+Syntax: `<var> = ISMAPLOADED <hash>`
+
+Check whether all data related to the map with hashcode `hash` is loaded, and put the result in `var1` (0 = not loaded yet, 1 = loaded).
+
+## 0xB0 - Fade Down
+Syntax: `FADEDOWN <value>`
+
+Start fading out the screen. The speed is 1 second divided by `value`.*
+
+<sub>* It is currently unknown exactly what this command does.</sub>
+
+## 0xB1 - Fade Up
+Syntax: `FADEUP <value>`
+
+Start fading in the screen. The speed is 1 second divided by `value`.*
+
+<sub>* It is currently unknown exactly what this command does.</sub>
+
+## 0xB2 - Prevent Talking
+Syntax: `PREVENTTALK <value>`
+
+Set whether the NPC can talk to the player (`value` = 1) or not (`value` = 0).
+
+## 0xB3 - Stall (No Functionality)
+Syntax: `STALL`
+
+There is no code tied to this command in the interpreter.
+
+## 0xB4 - Hero Status
+Syntax: `<var> = HEROSTATUS`
+
+Get a value with various bits set depending on the status of the player and put it into `var`.
+
+* Bit 1 will be set if the player's controls are locked.
+* Bit 2 will be set if the player is currently doing Phil's electric node task.
+* Bit 3 will be set if the player is currently in the state of automatically following a path.
+* Bit 4 will be set if the method `TestSwimming` on the player class returns true, however this method always returns false.
