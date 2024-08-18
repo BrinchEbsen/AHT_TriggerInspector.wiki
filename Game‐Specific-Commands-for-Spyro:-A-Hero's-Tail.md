@@ -624,4 +624,4 @@ The desired bit can then be extracted with the `GETBIT` command.
 * Bit 0 will be set if the player's controls are locked.
 * Bit 1 will be set if the player is currently doing Phil's electric node task.
 * Bit 2 will be set if the player is currently in the state of automatically following a path.
-* Bit 3 will be set if the method `TestSwimming` on the player class returns true, however this method always returns false.
+* Bit 3 will be set if the player is swimming.
