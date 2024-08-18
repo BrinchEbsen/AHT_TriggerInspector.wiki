@@ -201,7 +201,7 @@ Set up the camera to frame the player and NPC talking. `value` is the distance f
 ## 0x67 - Hero-To-Talk Distance
 Syntax: `HEROTOTALKDIST <value>`
 
-Distance in front of the NPC that the player will walk to when walking to them.
+Set the distance in front of the NPC that the player will walk to when talking to `value`.
 
 ## 0x68 - Stop
 Syntax: `STOP`
@@ -238,7 +238,7 @@ Stop playing the script defined within the Monitor object.
 ## 0x6E - Set File Hash
 Syntax: `SETFILEHASH <hash>`
 
-Set the file hashcode referenced by this gamescript.
+Set the file hashcode referenced by this gamescript to `hash`.
 
 ## 0x6F - Yes/No Box
 Syntax: `YESNOBOX <var/hash>`
@@ -358,9 +358,9 @@ Make a light gem appear overhead of the player and make it fall into them.
 ## 0x84 - Zoopoo (Miscellaneous Commands)
 Syntax: `ZOOPOO <value/hash>`
 
-This command is used for a great variety of actions depending on the `value/hash` that is inputted.<br>
+This command is used for a great variety of actions depending on the `value/hash` that is passed.<br>
 The name "Zoopoo" is possibly a joke name, meaning everything under this command is stuff that no developer bothered cleaning up and putting in a dedicated command - similar to how a zookeeper might not be bothered cleaning up the poo around the zoo. Cheeky.<br>
-This is similar, though much simpler than, the [Script Macro Instructions](https://sphinxandthecursedmummy.fandom.com/wiki/Sphinx_Scripting_Language#Script_Macro_Instructions) found in Sphinx and the Cursed Mummy.
+This is similar to, though much simpler than, the [Script Macro Instructions](https://sphinxandthecursedmummy.fandom.com/wiki/Sphinx_Scripting_Language#Script_Macro_Instructions) found in Sphinx and the Cursed Mummy.
 
 Here are the values that can be passed, and what they do:<br>
 
@@ -501,7 +501,7 @@ Syntax: `<var> = GETMAPSTATE`
 
 Get the state of the current map and put it in `var`.
 
-## 0x9E - Is Safe To Talk
+## 0x9E - Is Safe To Talk (No Functionality)
 Syntax: `<var> = ISSAFETOTALK`
 
 The code run by the interpreter always returns 0 and puts it in `var`. This command seems not yet implemented.
@@ -534,7 +534,7 @@ Decrease the progress on the progress counter by 1.
 ## 0xA4 - Get Progress
 Syntax: `<var> = GETPROGRESS`
 
-Get the amount of progress on the progress counter.
+Get the amount of progress on the progress counter and put it in `var`.
 
 ## 0xA5 - Give Lock-Picks To Hero
 Syntax: `GIVELOCKPICKSTOHERO <value>`
@@ -618,9 +618,10 @@ There is no code tied to this command in the interpreter.
 ## 0xB4 - Hero Status
 Syntax: `<var> = HEROSTATUS`
 
-Get a value with various bits set depending on the status of the player and put it into `var`.
+Get a value with various bits set depending on the status of the player and put it into `var`.<br>
+The desired bit can then be extracted with the `GETBIT` command.
 
-* Bit 1 will be set if the player's controls are locked.
-* Bit 2 will be set if the player is currently doing Phil's electric node task.
-* Bit 3 will be set if the player is currently in the state of automatically following a path.
-* Bit 4 will be set if the method `TestSwimming` on the player class returns true, however this method always returns false.
+* Bit 0 will be set if the player's controls are locked.
+* Bit 1 will be set if the player is currently doing Phil's electric node task.
+* Bit 2 will be set if the player is currently in the state of automatically following a path.
+* Bit 3 will be set if the method `TestSwimming` on the player class returns true, however this method always returns false.
